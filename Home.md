@@ -1,4 +1,6 @@
 Welcome to the wind-forecast wiki!
+See ```Pages``` section on the right for navigating the content
+
 ![Gujarat Historical Wind Trend](https://raw.githubusercontent.com/POSOCO/wind-forecast/master/guj_wind.png)
 
 ## API sources for wind forecast
