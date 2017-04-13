@@ -3,7 +3,8 @@ Welcome to the wind-forecast wiki!
 ## API sources for wind forecast
 1. http://www.survivingwithandroid.com/2016/01/4-free-weather-providers-api-to-develop.html
 2. https://darksky.net/dev/docs
-3. https://www.meteoblue.com/en/weather/forecast/week/satpura_india_10681398
+3. https://developer.yahoo.com/weather/#objc
+4. https://www.meteoblue.com/en/weather/forecast/week/satpura_india_10681398
 
 ## Some ppts about wind forecast
 1. http://web.mit.edu/windenergy/windweek/Presentations/Brower_MIT_Wind_Workshop.pdf
