@@ -1,4 +1,5 @@
 Welcome to the wind-forecast wiki!
+![Gujarat Historical Wind Trend](https://raw.githubusercontent.com/POSOCO/wind-forecast/master/guj_wind.png)
 
 ## API sources for wind forecast
 1. http://www.survivingwithandroid.com/2016/01/4-free-weather-providers-api-to-develop.html
