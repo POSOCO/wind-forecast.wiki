@@ -1,13 +1,22 @@
 ## Using Wind Forecast and installed capacity
-1. Let a generating plant have an installed capacity of I MW.
-2. Let the speed of wind at a particular instant of time be v Km/hr
-3. Then the power generation g per unit installed capacity would be a function of v and I as follows
+1. Let a generating plant have an installed capacity of ```I1``` MW.
+2. Let the speed of wind at a particular instant of time be ```v1``` Km/hr
+3. Then the power generation ```g1``` per unit installed capacity would be a function of v1 and I1 as follows
 ```
-g = (a*v^3 + b*v^2 + c*v + d)
+g1 = (a1*v1^3 + b1*v1^2 + c1*v1 + d1) = f1(v1)
 ```
 and so the total plant generation would be 
 ```
-G = g*I
+G1 = g1*I1 = f1(v1)*I1
+```
+4. Now using historical data of wind speeds, plant generation for say 1 month, we can use polynomial regression to derive the values of ```a1, b2, c2, d2```
+5. Hence we have fit a polynomial regression model to convert a plant wind speed to MW
+6. Using weather forecast APIs we can get the wind speed at the generating plant for tomorrow
+7. We will feed this wind speed to the regression model and derive the MW generation for tomorrow
+8. For a complete state, we can add all the generator equations to get the state wind energy
+9. Therefore State wind energy is
+```
+G = G1 + G2 + ... + Gn = f1(v1)*I1 + f2(v2)*I2 + f3(v3)*I3 + ... + fn(vn)*In
 ```
 
 ## Using Historical Data
