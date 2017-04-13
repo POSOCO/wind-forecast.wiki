@@ -1,4 +1,4 @@
-## Summary of wind generators in Gujarat
+## Summary of wind generators in Gujarat on 13-04-2017 11:49 hrs
 
 | Sr No. | Wind Plants                 | Installed capacity | Generation(MW) | Place             | Supplier   |
 |--------|-----------------------------|--------------------|----------------|-------------------|------------|
