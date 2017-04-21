@@ -1,4 +1,4 @@
-## Using Wind Forecast and installed capacity
+## <a name="forecast"/>Using Wind Forecast and installed capacity</a>
 1. Let a generating plant have an installed capacity of ```I1``` MW.
 2. Let the speed of wind at a particular instant of time be ```v1``` Km/hr
 3. Then the power generation ```g1``` per unit installed capacity would be a function of v1 and I1 as follows
@@ -19,7 +19,7 @@ G1 = g1*I1 = f1(v1)*I1
 G = G1 + G2 + ... + Gn = f1(v1)*I1 + f2(v2)*I2 + f3(v3)*I3 + ... + fn(vn)*In
 ```
 
-## Using Historical Data
+## <a name="historical"/>Using Historical Data</a>
 1. Let us take last k days for forecasting
 2. Calculate n-1 to n-k days mus and do weighted average to forecast nth day mus
 3. Calculate 'block mw factor' as 'block mw/day avg mw' for n-1 to n-k th days 
