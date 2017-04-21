@@ -39,8 +39,8 @@ G = G1 + G2 + ... + Gn = f1(v1)*I1 + f2(v2)*I2 + f3(v3)*I3 + ... + fn(vn)*In
 8. For 1 to n_blocks; MW_N[n_blocks] = BLOCK_MW_FACTOR_N[n_blocks] * AVG_MW_N
 
 ### Pseudo Code for historical same day forecast correction (runs at each block)
-1. For 1 to current_block - 1; Fetch ACTUAL_MW_N[current_block - 1]
-2. Calculate forecast_error = Absolute(MW_N[current_block - 1] - ACTUAL_MW_N[current_block - 1]))
+1. For 1 to current_block - 1; Fetch ACTUAL_MW_N[current_block - 2]
+2. Calculate forecast_error = Absolute(MW_N[current_block - 2] - ACTUAL_MW_N[current_block - 2]))
 3. If forecast_error > same_day_forecast_error_threshold_mw continue else return
 4. Calculate correction[n_block] = Math.Min(forecast_error*error_influence_perc*0.01, MW_N[n_block]*same_day_forecast_modify_threshold_perc*0.01)
 5. Calculate forecasted_MW_N[n_block] = MW_N[n_block] - correction[n_block]
