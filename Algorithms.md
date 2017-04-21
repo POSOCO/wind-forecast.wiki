@@ -32,15 +32,15 @@ G = G1 + G2 + ... + Gn = f1(v1)*I1 + f2(v2)*I2 + f3(v3)*I3 + ... + fn(vn)*In
 1. Initialize k, n, n_blocks, same_day_forecast_error_threshold_mw, error_influence_perc, same_day_forecast_modify_threshold_perc
 2. Initialize day_avg_mw_weights_array[n-k], block_mw_weights_array[n-k] 
 3. Fetch MW[n-k][n_blocks] values for k days for all n_blocks
-4. For 1 to k; AVG_MW[n-k] = Sigma(MW[n-k][n_blocks])/n_blocks
-5. Calculate AVG_MW_N = Sigma(AVG_MW[n-k] * day_avg_mw_weights_array[n-k])/Sigma(day_avg_mw_weights_array[n-k])
-6. For 1 to k; For 1 to n_blocks; BLOCK_MW_FACTOR[n-k][n_blocks] = MW[n-k][n_blocks]/AVG_MW[n-k]
-7. For 1 to k; For 1 to n_blocks; BLOCK_MW_FACTOR_N[n_blocks] = Sigma(BLOCK_MW_FACTOR[n-k][n_blocks] * block_mw_weights_array[n-k])/Sigma(block_mw_weights_array[n-k])
-8. For 1 to n_blocks; MW_N[n_blocks] = BLOCK_MW_FACTOR_N[n_blocks] * AVG_MW_N
+4. For 1 to k; ```AVG_MW[n-k] = Sigma(MW[n-k][n_blocks])/n_blocks```
+5. Calculate ```AVG_MW_N = Sigma(AVG_MW[n-k] * day_avg_mw_weights_array[n-k])/Sigma(day_avg_mw_weights_array[n-k])```
+6. For 1 to k; For 1 to n_blocks; ```BLOCK_MW_FACTOR[n-k][n_blocks] = MW[n-k][n_blocks]/AVG_MW[n-k]```
+7. For 1 to k; For 1 to n_blocks; ```BLOCK_MW_FACTOR_N[n_blocks] = Sigma(BLOCK_MW_FACTOR[n-k][n_blocks] * block_mw_weights_array[n-k])/Sigma(block_mw_weights_array[n-k])```
+8. For 1 to n_blocks; ```MW_N[n_blocks] = BLOCK_MW_FACTOR_N[n_blocks] * AVG_MW_N```
 
 ### Pseudo Code for historical same day forecast correction (runs at each block)
 1. For 1 to current_block - 1; Fetch ACTUAL_MW_N[current_block - 2]
-2. Calculate forecast_error = Absolute(MW_N[current_block - 2] - ACTUAL_MW_N[current_block - 2]))
+2. Calculate ```forecast_error = Absolute(MW_N[current_block - 2] - ACTUAL_MW_N[current_block - 2]))```
 3. If forecast_error > same_day_forecast_error_threshold_mw continue else return
-4. Calculate correction[n_block] = Math.Min(forecast_error*error_influence_perc*0.01, MW_N[n_block]*same_day_forecast_modify_threshold_perc*0.01)
-5. Calculate forecasted_MW_N[n_block] = MW_N[n_block] - correction[n_block]
+4. Calculate ```correction[n_block] = Math.Min(forecast_error*error_influence_perc*0.01, MW_N[n_block]*same_day_forecast_modify_threshold_perc*0.01)```
+5. Calculate ```forecasted_MW_N[n_block] = MW_N[n_block] - correction[n_block]```
