@@ -20,18 +20,10 @@ G = G1 + G2 + ... + Gn = f1(v1)*I1 + f2(v2)*I2 + f3(v3)*I3 + ... + fn(vn)*In
 ```
 
 ## Using Historical Data
-#### Factors considered for MU (for Nth day) forecast are
-1. N-1 & N-2 Days Generation
-2. Average wind generation of N-2 to N+2 days for past four years
-3. N-5 TO N for past data & N-5 to N-1 FOR PRESENT DATA
-
-#### Factors calculation for a particular block with respect to the average wind generation:
-1. Year wise factors calculation for (Average of N+2 to N-2 Days) for four years.
-2. Average of factors for last 2 days.
-3. Block wise Factors calculation for next day as weighted average of past year factor & last 2 days factors.
-4. Multiplication of AVERAGE MW of the day with these factors gives block wise forecast for the day. 
-
-#### Half an Hour before revision depending on actual generation during the day:
-1. Deviation of day ahead forecast from actual generation shall be monitored on continuous basis.
-If the error is more than 150MW on either side, forecast shall be revised from the third time
-block given based on magnitude of Error. 
+1. Let us take last k days for forecasting
+2. Calculate n-1 to n-k days mus and do weighted average to forecast nth day mus
+3. Calculate 'block mw factor' as 'block mw/day avg mw' for n-1 to n-k th days 
+4. Calculate 'block mw factor' of nth day as weighted avg of block mw factors of n-1 to n-k days
+5. Calculate the 'forecasted block mw of nth day' as block mw factor of nth day * forecasted nth day avg mw
+6. If forecast error in the recent 3rd block is greater than 150 MW, then add the error*50% to the forecasted value. But if error*50% is greater than 20% of forecasted value, limit the correction to forecast*20%
+7. **_Special thanks to Shri Janardhan Reddy Asudi of SRLDC for sharing this algorithm with us_**
