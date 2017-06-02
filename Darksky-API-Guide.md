@@ -43,3 +43,7 @@ Time Machine Request returns the observed (in the past) or forecasted (in the fu
 				"ozone": 273.73
 			}
 ```
+3. To get unix timestamp from Date object in javascript use the following code
+``` javascript
+var unix_tmpstmp = Math.floor(new Date().getTime() / 1000);
+```
